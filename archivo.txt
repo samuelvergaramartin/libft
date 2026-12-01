@@ -1,3 +1,0 @@
-Inicio del archivo
-Hola mundo
-Fin del archivo
