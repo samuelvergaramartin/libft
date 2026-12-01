@@ -55,16 +55,21 @@ FT_PRINTF_OBJECTS = ft_printf/ft_printf_char_percent.o \
 					ft_printf/ft_printf_str.o \
 					ft_printf/ft_printf.o
 LIBFTPRINTF = ft_printf/libftprintf.a
+GET_NEXT_LINE = ./get_next_line
+GET_NEXT_LINE_SOURCES = get_next_line/get_next_line_utils.c \
+						get_next_line/get_next_line.c
+GET_NEXT_LINE_OBJECTS = $(GET_NEXT_LINE_SOURCES:%.c=%.o)
 
-all: ftprintf $(NAME)
+all: ftprintf getnextline $(NAME)
 $(NAME) : $(OBJECTS)
-	$(AR) $(AFLAGS) $(NAME) $(OBJECTS) $(FT_PRINTF_OBJECTS)
+	$(AR) $(AFLAGS) $(NAME) $(OBJECTS) $(FT_PRINTF_OBJECTS) $(GET_NEXT_LINE_OBJECTS)
 ftprintf: 
 	$(MAKE) -C $(FT_PRINTF)
+getnextline: $(GET_NEXT_LINE_OBJECTS)
 %.o : %.c
 	$(CC) $(CFLAGS) $< -o $@
 clean:
-	rm -f $(OBJECTS) $(FT_PRINTF_OBJECTS)
+	rm -f $(OBJECTS) $(FT_PRINTF_OBJECTS) $(GET_NEXT_LINE_OBJECTS)
 fclean: clean
 	rm -f $(NAME) $(LIBFTPRINTF)
 re: fclean all
