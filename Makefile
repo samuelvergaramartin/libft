@@ -47,14 +47,24 @@ SOURCES = ft_isalnum.c \
 		  ft_lstiter.c \
 		  ft_lstmap.c
 OBJECTS = $(SOURCES:%.c=%.o)
+FT_PRINTF = ./ft_printf
+FT_PRINTF_OBJECTS = ft_printf/ft_printf_char_percent.o \
+					ft_printf/ft_printf_hx_or_unbr.o \
+					ft_printf/ft_printf_nbr.o \
+					ft_printf/ft_printf_ptr.o \
+					ft_printf/ft_printf_str.o \
+					ft_printf/ft_printf.o
+LIBFTPRINTF = ft_printf/libftprintf.a
 
+all: ftprintf $(NAME)
 $(NAME) : $(OBJECTS)
-	$(AR) $(AFLAGS) $(NAME) $(OBJECTS)
-all: $(NAME)
+	$(AR) $(AFLAGS) $(NAME) $(OBJECTS) $(FT_PRINTF_OBJECTS)
+ftprintf: 
+	$(MAKE) -C $(FT_PRINTF)
 %.o : %.c
 	$(CC) $(CFLAGS) $< -o $@
 clean:
-	rm -f $(OBJECTS)
+	rm -f $(OBJECTS) $(FT_PRINTF_OBJECTS)
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(LIBFTPRINTF)
 re: fclean all

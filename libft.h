@@ -6,7 +6,7 @@
 /*   By: samuver <samuver@student.42malaga.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 13:39:56 by samuver           #+#    #+#             */
-/*   Updated: 2026/11/19 10:40:43 by samuver          ###   ########.fr       */
+/*   Updated: 2026/12/01 16:27:52 by samuver          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+# include "ft_printf/ft_printf.h"
 
 typedef struct s_list
 {
