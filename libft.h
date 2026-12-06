@@ -6,7 +6,7 @@
 /*   By: samuver <samuver@student.42malaga.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 13:39:56 by samuver           #+#    #+#             */
-/*   Updated: 2026/12/01 17:11:46 by samuver          ###   ########.fr       */
+/*   Updated: 2026/12/06 10:48:15 by samuver          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ typedef struct s_list
 {
 	void			*content;
 	struct s_list	*next;
+	struct s_list	*last;
 }	t_list;
 
 int				ft_isalpha(int c);
